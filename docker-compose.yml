@@ -1,0 +1,25 @@
+services:
+  aurora:
+    build: .
+    image: aurora-chatbot:1.0.0
+    container_name: aurora
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      AURORA_HOST: 0.0.0.0
+      AURORA_PORT: "8000"
+      AURORA_DATABASE_PATH: /app/data/aurora.db
+    volumes:
+      - aurora-data:/app/data
+      - ./config:/app/config:ro
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  aurora-data:

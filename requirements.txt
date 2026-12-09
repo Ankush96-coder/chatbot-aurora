@@ -1,0 +1,11 @@
+anthropic>=2.2,<3
+openai>=1.40,<3
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sse-starlette>=2.1
+pydantic>=2.7
+pydantic-settings>=2.3
+pyyaml>=6.0
+typer>=0.12
+rich>=13.7
+tzdata>=2024.1; sys_platform == 'win32'
